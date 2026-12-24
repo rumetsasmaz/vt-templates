@@ -61,6 +61,10 @@ vulnerabilities:
     response: |
       HTTP/1.1 200 OK
       Content-Type: text/xml; charset=UTF-8
+    chain:
+      - "Send POST /?page_id=4&pagename=... with a double-encoded traversal in the pagename value"
+      - "get_page_template builds page-{decoded}.php, so locate_template includes a readable .php file outside the theme"
+      - "The response returns that file (the wp-links-opml OPML document), which confirms the local PHP file inclusion"
 
 technical: |
   The flaw is in get_page_template() in wp-includes/template.php. The pagename

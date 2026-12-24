@@ -61,6 +61,10 @@ vulnerabilities:
       Content-Type: text/xml;charset=utf-8
       Content-Length: 0
       X-Plex-Protocol: 1.0
+    chain:
+      - "Send GET /player/timeline/subscribe with a protocol parameter that points at the loopback agent searchOne handler, reached unauthenticated through the companion-timeline SSRF (CVE-2026-96652)"
+      - "The unencoded identifier is spliced into the loopback plugin URL, so Plex invokes another plugin's function with attacker-chosen parameters"
+      - "The forged TheTVDB GetResultFromNetwork call makes an outbound request that carries the owner X-Plex-Token, which leaks the token"
 
 technical: |
   The agent service handler for searchOne builds an internal loopback request with

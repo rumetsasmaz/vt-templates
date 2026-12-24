@@ -71,6 +71,10 @@ vulnerabilities:
       Content-Type: application/json
 
       (HTTP response delayed ~3s when time-based SQLi fires; structure may vary)
+    chain:
+      - "Send POST /?rest_route=/batch/v1 with the nested batch body, so a malformed sub-request desynchronises the handler and parameter arrays"
+      - "The categories sub-request runs under the posts handler, which maps author_exclude to author__not_in without the integer schema"
+      - "A time-based payload delays the response by about 3 seconds, which confirms the unauthenticated SQL injection"
 
 technical: |
   Three related boundaries are involved (fixed together in 7.0.2 / 6.9.5):
